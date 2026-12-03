@@ -19,7 +19,8 @@
   function makeMap(canvas, host, opts) {
     const ctx = canvas.getContext('2d');
     let w = 0, h = 0, mx = null, my = null, tx = 0, ty = 0, active = false, raf = 0;
-    const rest = () => opts.big ? [w / 2 + Math.min(w * 0.3, 380), h * 0.24] : [w * 0.76, h * 0.27];
+    // At rest the marker sits on the Strategy axis, between Brand and Commercial: the two connect.
+    const rest = () => opts.big ? [w / 2, 62] : [w / 2, h * 0.22];
     const on = () => opts.show(window.innerWidth);
 
     function size() {
@@ -65,19 +66,22 @@
         ctx.restore();
       }
 
-      ctx.strokeStyle = blue; ctx.globalAlpha = 0.45; ctx.setLineDash([3, 5]);
-      ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(cx, my); ctx.moveTo(mx, my); ctx.lineTo(mx, cy); ctx.stroke();
-      ctx.setLineDash([]); ctx.globalAlpha = 1;
+      const centred = Math.abs(mx - cx) < Math.max(18, w * 0.05);
       ctx.fillStyle = blue;
-      ctx.beginPath(); ctx.arc(cx, my, 2.5, 0, 7); ctx.arc(mx, cy, 2.5, 0, 7); ctx.fill();
+      if (!centred) {
+        ctx.strokeStyle = blue; ctx.globalAlpha = 0.45; ctx.setLineDash([3, 5]);
+        ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(cx, my); ctx.moveTo(mx, my); ctx.lineTo(mx, cy); ctx.stroke();
+        ctx.setLineDash([]); ctx.globalAlpha = 1;
+        ctx.beginPath(); ctx.arc(cx, my, 2.5, 0, 7); ctx.arc(mx, cy, 2.5, 0, 7); ctx.fill();
+      }
       ctx.globalAlpha = 0.25; ctx.beginPath(); ctx.arc(mx, my, 15, 0, 7); ctx.strokeStyle = blue; ctx.lineWidth = 1.5; ctx.stroke();
       ctx.globalAlpha = 1; ctx.beginPath(); ctx.arc(mx, my, 6, 0, 7); ctx.fill();
 
       const right = mx >= cx, top = my <= cy;
       label('Strategy', cx + 10, pad + 6, 'left', top);
       label('Execution', cx + 10, h - pad - 6, 'left', !top);
-      label('Brand', pad + 2, cy - 14, 'left', !right);
-      label('Commercial', w - pad - 2, cy - 14, 'right', right);
+      label('Brand', pad + 2, cy - 14, 'left', !right || centred);
+      label('Commercial', w - pad - 2, cy - 14, 'right', right || centred);
     }
     function tick() {
       mx += (tx - mx) * 0.14; my += (ty - my) * 0.14;

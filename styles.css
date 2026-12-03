@@ -97,6 +97,21 @@ strong { color: var(--ink); font-weight: 600; }
 @keyframes draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .mark path { animation: none; stroke-dashoffset: 0; } }
 
+/* Commercial evidence (home) */
+.evidence { padding-block: 64px 56px; border-bottom: 1px solid var(--rule); display: grid; gap: 28px; }
+.evidence__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 48px; }
+.ev { border-top: 1px solid var(--rule); padding-block: 24px 28px; display: grid; gap: 6px; align-content: start; }
+.ev b { font-family: var(--serif); font-weight: 600; font-size: 60px; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums; }
+.ev b span { color: var(--blue); }
+.ev p { margin: 0; font-size: 17px; line-height: 1.45; color: var(--text); }
+.ev .ev__co { font-family: var(--mono); font-weight: 600; font-size: 12.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-top: 4px; }
+@media (max-width: 860px) {
+  .evidence { padding-block: 48px 40px; }
+  .evidence__grid { grid-template-columns: repeat(2, 1fr); gap: 0 24px; }
+  .ev b { font-size: 46px; }
+  .ev p { font-size: 15.5px; }
+}
+
 /* Figures */
 .figures { display: grid; grid-template-columns: repeat(5, 1fr); gap: 32px; padding-block: 64px; border-bottom: 1px solid var(--rule); }
 .fig b { display: block; font-family: var(--serif); font-weight: 600; font-size: 56px; line-height: 1; color: var(--ink); font-variant-numeric: lining-nums; }
